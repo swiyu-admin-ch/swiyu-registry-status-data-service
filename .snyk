@@ -4,7 +4,12 @@ version: v1.25.1
 ignore:
   SNYK-JAVA-ORGGLASSFISHJAXB-20883142:
     - '*':
-        reason: No published fix available yet. Fix for XXE in jaxb-core merged to jaxb-ri master (eclipse-ee4j/jaxb-ri PR 2013) but not yet released; latest published version is 4.0.9. Upstream release ETA unknown (eclipse-ee4j/jaxb-ri issue 2031). Also low practical exploitability here as jaxb is only used internally by Hibernate, not for unmarshalling untrusted XML. Revisit when a patched version is published.
-        expires: 2027-01-16T09:00:00.000Z
-        created: 2026-10-16T16:12:00.000Z
-patch:
+        reason: >-
+          Still no fixed version: re-checked Maven Central on 2026-12-08, 4.0.9 is the latest
+          jaxb-core and jaxb-runtime release. Fix is on jaxb-ri master but unpublished. Pulled in
+          transitively via spring-boot-starter-data-jpa > hibernate-core > jaxb-runtime, which only
+          unmarshals Hibernate's own mapping files, not attacker-controlled XML. Track the
+          upstream fix.
+        expires: 2027-02-19T09:00:00.000Z
+        created: 2026-12-08T09:00:00.000Z
+patch: {}

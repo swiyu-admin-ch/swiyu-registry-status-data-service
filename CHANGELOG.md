@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.4.4
+
+### Changed
+
+- Re-create the Snyk ignore for SNYK-JAVA-ORGGLASSFISHJAXB-20883142 (CVE-2026-92877, XXE in jaxb-core); 4.0.9 is still the latest release and no fix is published, re-verified on 2026-12-08
+
+## 1.4.3
+
+### Changed
+
+- Upgrade the container base image from bit-base-images-docker-hosted.nexus.bit.admin.ch/bit/eclipse-temurin:25-jre-ubi9-minimal
+  to bit-base-images-docker-hosted.nexus.bit.admin.ch/bit/eclipse-temurin:25-jre-ubi10-minimal
+
+## 1.4.2
+
+### Changed
+
+- Upgrade ch.admin.bit.jeap:jeap-spring-boot-parent from 42.0.0 to 42.3.0
+- Remove the stale jaxb-core Snyk ignore SNYK-JAVA-ORGGLASSFISHJAXB-20883142, which no longer matches any
+  finding (the dependency tree no longer contains jaxb-core)
+- Re-scan the dependency tree and the container image with Snyk: no open high or critical findings
+
 ## 1.4.1
 
 ### Changed
@@ -28,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Keep the postgresql 42.7.15 override: the parent still manages 42.7.14
 - Re-scan the dependency tree and the container image with Snyk: no open high or critical findings. The
   unfixed jaxb-core XXE finding SNYK-JAVA-ORGGLASSFISHJAXB-20883142 stays ignored until 2027-01-16
+- Load Vault secrets as env variables in the entrypoint (needed for the MAV→Vault migration, EID-6952)
 
 ## 1.3.28
 
